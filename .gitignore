@@ -1,0 +1,9 @@
+.vs/
+Library/
+Temp/
+Obj/
+Logs/
+UserSettings/
+*.csproj
+*.sln
+*.slnx
