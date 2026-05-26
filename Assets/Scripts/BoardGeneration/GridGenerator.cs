@@ -3,14 +3,14 @@ using UnityEngine;
 [ExecuteAlways]
 public class GridGenerator : MonoBehaviour
 {
-    [SerializeField] private GameObject Card;
-    [SerializeField] private int GridWidth;
-    [SerializeField] private int GridHeight;
+    [SerializeField] private GameObject CardPreset;
+    [SerializeField] public int GridWidth;
+    [SerializeField] public int GridHeight;
     [SerializeField] private float GridSpacingHorizontal;
     [SerializeField] private float GridSpacingVertical;
     [SerializeField] private bool GenerateBoard;
 
-    private List<GameObject> Cards = new List<GameObject>();
+    private List<Card> Cards = new List<Card>();
 
     private void OnEnable()
     {
@@ -20,13 +20,11 @@ public class GridGenerator : MonoBehaviour
 
     private void Update()
     {
-        if (GenerateBoard)
-        {
-            ClearBoard();
-            GenerateNewBoard();
-            GenerateBoard = false;
-        }
+        if (!GenerateBoard) return;
 
+        ClearBoard();
+        GenerateNewBoard();
+        GenerateBoard = false;
     }
 
     public int GetCardCount()
@@ -45,7 +43,7 @@ public class GridGenerator : MonoBehaviour
 
         int cardNum = (y - 1) * GridWidth + (x - 1);
 
-        return Cards[cardNum].GetComponent<Card>();
+        return Cards[cardNum];
     }
 
     private void GenerateNewBoard()
@@ -64,11 +62,21 @@ public class GridGenerator : MonoBehaviour
                 float worldX = x * GridSpacingHorizontal + xOffset;
                 float worldZ = -y * GridSpacingVertical + zOffset;
 
-                GameObject newCard = Instantiate(Card, new Vector3(worldX, height, worldZ), Quaternion.identity);
+                GameObject newCard = Instantiate(CardPreset, new Vector3(worldX, height, worldZ), Quaternion.identity);
 
                 newCard.transform.SetParent(transform);
 
-                Cards.Add(newCard);
+                Card card = newCard.GetComponent<Card>();
+
+                int numLandTypes = card.landMats.Count;
+                int landIndex = Random.Range(0, numLandTypes);
+
+                card.Mat = card.landMats[landIndex];
+                card.Type = Card.CardType.LAND;
+                
+                card.Updatematerial();
+
+                Cards.Add(card);
             }
         }
     }

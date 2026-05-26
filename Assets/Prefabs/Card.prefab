@@ -122,7 +122,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4839536584902154154}
-  - component: {fileID: 1625606298349909385}
+  - component: {fileID: 8614176127327381423}
   m_Layer: 0
   m_Name: Card
   m_TagString: Untagged
@@ -147,7 +147,7 @@ Transform:
   - {fileID: 695809081865702280}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1625606298349909385
+--- !u!114 &8614176127327381423
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -159,8 +159,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 116e9fb44053fe24a899f4d0718ad26d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Card
-  flipDuration: 0.5
-  jumpHeight: 2
+  landMats:
+  - {fileID: 2100000, guid: 6d3969f992049db4bbfad99c255632df, type: 2}
+  - {fileID: 2100000, guid: 2ccaca9dbed58234b97934b95bccf113, type: 2}
+  - {fileID: 2100000, guid: c322a2e20148aed43a220acb73072624, type: 2}
+  - {fileID: 2100000, guid: cdef872872a6bf1418106e29b2dd2e31, type: 2}
+  - {fileID: 2100000, guid: 7ffa88f992621474fad0bd988e2ff942, type: 2}
+  - {fileID: 2100000, guid: 405f0c9b731430441ba4f0409067c6dd, type: 2}
+  - {fileID: 2100000, guid: bfe19365cf9a112489b9100dc49aef12, type: 2}
+  enemyMats: []
+  itemMats: []
+  Type: 0
+  Mat: {fileID: 0}
 --- !u!1 &7816016774847521844
 GameObject:
   m_ObjectHideFlags: 0

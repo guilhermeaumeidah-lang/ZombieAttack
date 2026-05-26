@@ -1,11 +1,48 @@
 using UnityEngine;
 using System.Collections;
+using System.Collections.Generic;
 
 public class Card : MonoBehaviour
 {
+    [SerializeField] public List<Material> landMats = new List<Material>();
+    [SerializeField] public List<Material> enemyMats = new List<Material>();
+    [SerializeField] public List<Material> itemMats = new List<Material>();
+
+    public enum CardType { LAND, ENEMY, ITEM };
+    public CardType Type;
+    public Material Mat;
+
     private float flipDuration = 0.5f;
     private float jumpHeight = 4f;
     private bool isRevealed = false;
+
+    public void Updatematerial()
+    {
+        GameObject cardFront = transform.Find("CardFront").gameObject;
+        Renderer rend = cardFront.GetComponent<Renderer>();
+        rend.material = Mat;
+    }
+
+    public void EnableHighlight()
+    {
+        SetLayer("Outline");
+    }
+
+    public void DisableHighlight()
+    {
+        SetLayer("Default");
+    }
+
+    private void SetLayer(string layerName)
+    {
+        int layerIndex = LayerMask.NameToLayer(layerName);
+        gameObject.layer = layerIndex;
+
+        foreach (Transform child in gameObject.transform)
+        {
+            child.gameObject.layer = layerIndex;
+        }
+    }
 
     public void Reveal()
     {
@@ -17,7 +54,7 @@ public class Card : MonoBehaviour
 
     private IEnumerator FlipCard()
     {
-        yield return new WaitForSeconds(2f);
+        yield return new WaitForSeconds(Random.Range(0.5f, 15.0f));
 
         Quaternion startRot = transform.rotation;
         Quaternion targetRot = Quaternion.Euler(0f, 0f, 180f);
